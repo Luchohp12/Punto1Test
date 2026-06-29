@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import {
   Body,
   Controller,
@@ -20,6 +21,11 @@ import {
 } from '@nestjs/swagger';
 import { CreateUniversityDto } from './dto/create-university.dto';
 import { UpdateUniversityDto } from './dto/update-university.dto';
+=======
+import { Body, Controller, Get, Post } from '@nestjs/common';
+import { ApiCreatedResponse, ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
+import { CreateUniversityDto } from './dto/create-university.dto';
+>>>>>>> 5fc4cc70a564f532482f91b814a26b617685a6bf
 import { University } from './university.entity';
 import { UniversitiesService } from './universities.service';
 
@@ -41,6 +47,7 @@ export class UniversitiesController {
   findAll() {
     return this.universitiesService.findAll();
   }
+<<<<<<< HEAD
 
   @Get(':id')
   @ApiParam({ name: 'id', format: 'uuid' })
@@ -66,4 +73,6 @@ export class UniversitiesController {
   remove(@Param('id', ParseUUIDPipe) id: string) {
     return this.universitiesService.remove(id);
   }
+=======
+>>>>>>> 5fc4cc70a564f532482f91b814a26b617685a6bf
 }

@@ -5,7 +5,10 @@ import { Repository } from 'typeorm';
 import { UserRole } from '../common/enums/user-role.enum';
 import { UniversitiesService } from '../universities/universities.service';
 import { CreateUserDto } from './dto/create-user.dto';
+<<<<<<< HEAD
 import { UpdateUserDto } from './dto/update-user.dto';
+=======
+>>>>>>> 5fc4cc70a564f532482f91b814a26b617685a6bf
 import { User } from './user.entity';
 
 @Injectable()
@@ -17,7 +20,12 @@ export class UsersService {
   ) {}
 
   async create(dto: CreateUserDto): Promise<Omit<User, 'passwordHash'>> {
+<<<<<<< HEAD
     await this.ensureEmailIsAvailable(dto.email);
+=======
+    const exists = await this.users.exists({ where: { email: dto.email } });
+    if (exists) throw new ConflictException('El correo ya está registrado');
+>>>>>>> 5fc4cc70a564f532482f91b814a26b617685a6bf
 
     const university = dto.universityId
       ? await this.universitiesService.findByIdOrFail(dto.universityId)
@@ -41,11 +49,14 @@ export class UsersService {
     return rows.map((user) => this.sanitize(user));
   }
 
+<<<<<<< HEAD
   async findOne(id: string): Promise<Omit<User, 'passwordHash'>> {
     const user = await this.findByIdOrFail(id);
     return this.sanitize(user);
   }
 
+=======
+>>>>>>> 5fc4cc70a564f532482f91b814a26b617685a6bf
   findByEmail(email: string): Promise<User | null> {
     return this.users.findOne({ where: { email } });
   }
@@ -56,6 +67,7 @@ export class UsersService {
     return user;
   }
 
+<<<<<<< HEAD
   async update(id: string, dto: UpdateUserDto): Promise<Omit<User, 'passwordHash'>> {
     const user = await this.findByIdOrFail(id);
 
@@ -86,12 +98,15 @@ export class UsersService {
     if (!result.affected) throw new NotFoundException('Usuario no encontrado');
   }
 
+=======
+>>>>>>> 5fc4cc70a564f532482f91b814a26b617685a6bf
   countActiveStudents(): Promise<number> {
     return this.users.count({
       where: { role: UserRole.ALUMNO, active: true },
     });
   }
 
+<<<<<<< HEAD
   private async ensureEmailIsAvailable(email: string, currentUserId?: string): Promise<void> {
     const existing = await this.users.findOne({ where: { email } });
     if (existing && existing.id !== currentUserId) {
@@ -99,6 +114,8 @@ export class UsersService {
     }
   }
 
+=======
+>>>>>>> 5fc4cc70a564f532482f91b814a26b617685a6bf
   private sanitize(user: User): Omit<User, 'passwordHash'> {
     const { passwordHash, ...safeUser } = user;
     return safeUser;

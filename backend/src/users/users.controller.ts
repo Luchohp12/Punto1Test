@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import {
   Body,
   Controller,
@@ -20,6 +21,11 @@ import {
 } from '@nestjs/swagger';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
+=======
+import { Body, Controller, Get, Post } from '@nestjs/common';
+import { ApiCreatedResponse, ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
+import { CreateUserDto } from './dto/create-user.dto';
+>>>>>>> 5fc4cc70a564f532482f91b814a26b617685a6bf
 import { UsersService } from './users.service';
 
 @ApiTags('users')
@@ -40,6 +46,7 @@ export class UsersController {
   findAll() {
     return this.usersService.findAll();
   }
+<<<<<<< HEAD
 
   @Get(':id')
   @ApiParam({ name: 'id', format: 'uuid' })
@@ -65,4 +72,6 @@ export class UsersController {
   remove(@Param('id', ParseUUIDPipe) id: string) {
     return this.usersService.remove(id);
   }
+=======
+>>>>>>> 5fc4cc70a564f532482f91b814a26b617685a6bf
 }

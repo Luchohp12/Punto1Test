@@ -1,9 +1,16 @@
+<<<<<<< HEAD
 import { Injectable, NotFoundException } from '@nestjs/common';
+=======
+import { Injectable } from '@nestjs/common';
+>>>>>>> 5fc4cc70a564f532482f91b814a26b617685a6bf
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { UniversitiesService } from '../universities/universities.service';
 import { CreateProgramDto } from './dto/create-program.dto';
+<<<<<<< HEAD
 import { UpdateProgramDto } from './dto/update-program.dto';
+=======
+>>>>>>> 5fc4cc70a564f532482f91b814a26b617685a6bf
 import { Program } from './program.entity';
 
 export interface ProgramsByUniversityRow {
@@ -37,6 +44,7 @@ export class ProgramsService {
     return this.programs.find({ order: { createdAt: 'DESC' } });
   }
 
+<<<<<<< HEAD
   async findOne(id: string): Promise<Program> {
     return this.findByIdOrFail(id);
   }
@@ -67,6 +75,8 @@ export class ProgramsService {
     return program;
   }
 
+=======
+>>>>>>> 5fc4cc70a564f532482f91b814a26b617685a6bf
   async countByUniversity(): Promise<ProgramsByUniversityRow[]> {
     const rows = await this.programs
       .createQueryBuilder('program')

@@ -1,6 +1,10 @@
 # EduManager - Prueba Técnica Senior
 
+<<<<<<< HEAD
 Implementación del punto 1 de la prueba práctica: núcleo de gestión educativa para universidades, programas y usuarios con roles. Incluye CRUD REST para universidades, programas y usuarios.
+=======
+Implementación del punto 1 de la prueba práctica: núcleo de gestión educativa para universidades, programas y usuarios con roles.
+>>>>>>> 5fc4cc70a564f532482f91b814a26b617685a6bf
 
 ## Stack
 
@@ -55,6 +59,7 @@ flowchart LR
     B -->|Agregaciones| DB
 ```
 
+<<<<<<< HEAD
 
 ## CRUD implementado
 
@@ -68,6 +73,8 @@ El backend principal expone operaciones CRUD para los tres recursos base:
 
 > Para la prueba se mantiene abierto el CRUD de usuarios y universidades para facilitar validación en Swagger. En producción se protegerían con JWT y control por roles.
 
+=======
+>>>>>>> 5fc4cc70a564f532482f91b814a26b617685a6bf
 ## Endpoints principales
 
 ### Login
@@ -137,6 +144,7 @@ curl -X POST http://localhost:3000/programs \
   }'
 ```
 
+<<<<<<< HEAD
 ### Consultar programa por id
 
 ```bash
@@ -162,6 +170,8 @@ curl -X DELETE http://localhost:3000/programs/PEGA_AQUI_EL_PROGRAM_ID \
   -H "Authorization: Bearer $TOKEN"
 ```
 
+=======
+>>>>>>> 5fc4cc70a564f532482f91b814a26b617685a6bf
 ### Reporte JSON
 
 ```bash
@@ -178,7 +188,11 @@ curl "http://localhost:3001/reports/summary?format=csv"
 
 - El backend es la fuente de verdad; el microservicio de reportes no accede directo a la base de datos.
 - El endpoint interno de reportes usa `x-internal-token` para evitar exposición pública accidental.
+<<<<<<< HEAD
 - `POST /programs`, `PATCH /programs/:id` y `DELETE /programs/:id` están protegidos con JWT.
+=======
+- `POST /programs` está protegido con JWT, como pide la prueba.
+>>>>>>> 5fc4cc70a564f532482f91b814a26b617685a6bf
 - `synchronize=true` se deja solo para la prueba técnica. En producción se cambia por migraciones.
 - El frontend mantiene el token en memoria/localStorage únicamente para simplificar la revisión.
 
