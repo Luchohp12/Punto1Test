@@ -1,0 +1,69 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: edumanager-postgres
+    environment:
+      POSTGRES_DB: edumanager
+      POSTGRES_USER: edumanager
+      POSTGRES_PASSWORD: edumanager123
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U edumanager -d edumanager"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+    container_name: edumanager-backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      NODE_ENV: development
+      PORT: 3000
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USER: edumanager
+      DB_PASSWORD: edumanager123
+      DB_NAME: edumanager
+      TYPEORM_SYNC: "true"
+      JWT_SECRET: senior-dev-secret-change-me
+      JWT_EXPIRES_IN: 2h
+      INTERNAL_TOKEN: internal-report-token
+      SEED_ENABLED: "true"
+      CORS_ORIGIN: http://localhost:5173
+    ports:
+      - "3000:3000"
+
+  reports:
+    build:
+      context: ./reports
+    container_name: edumanager-reports
+    depends_on:
+      - backend
+    environment:
+      NODE_ENV: development
+      PORT: 3001
+      BACKEND_URL: http://backend:3000
+      INTERNAL_TOKEN: internal-report-token
+    ports:
+      - "3001:3001"
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: http://localhost:3000
+    container_name: edumanager-frontend
+    depends_on:
+      - backend
+    ports:
+      - "5173:80"
+
+volumes:
+  postgres_data:

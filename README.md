@@ -1,0 +1,162 @@
+# EduManager - Prueba Técnica Senior
+
+Implementación del punto 1 de la prueba práctica: núcleo de gestión educativa para universidades, programas y usuarios con roles.
+
+## Stack
+
+- Backend principal: NestJS + TypeORM + PostgreSQL
+- Auth: JWT
+- Validación: class-validator / class-transformer
+- Documentación: Swagger
+- Microservicio de reportes: NestJS, consume el backend por HTTP interno
+- Frontend: React + TypeScript + Vite
+- Docker Compose: PostgreSQL, backend, microservicio de reportes y frontend
+
+## Requisitos instalados en tu equipo
+
+1. Docker Desktop
+2. Git
+3. Node.js 20 LTS, solo si quieres correr algo fuera de Docker
+4. Postman o Insomnia, opcional para probar APIs
+
+## Ejecutar todo con Docker
+
+```bash
+cd edumanager-senior
+docker compose up --build
+```
+
+Servicios disponibles:
+
+- Frontend: http://localhost:5173
+- Backend API: http://localhost:3000
+- Swagger Backend: http://localhost:3000/docs
+- Microservicio Reportes: http://localhost:3001
+- Swagger Reportes: http://localhost:3001/docs
+- PostgreSQL: localhost:5432
+
+## Usuario semilla
+
+El backend carga datos iniciales para facilitar la revisión.
+
+```txt
+email: director@edumanager.com
+password: Admin123!
+```
+
+## Diagrama de arquitectura
+
+```mermaid
+flowchart LR
+    U[Usuario] --> F[React + TypeScript]
+    F -->|REST + JWT| B[NestJS Backend]
+    B -->|TypeORM| DB[(PostgreSQL)]
+    R[Reports Microservice] -->|HTTP interno + token| B
+    B -->|Agregaciones| DB
+```
+
+## Endpoints principales
+
+### Login
+
+```bash
+curl -X POST http://localhost:3000/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"email":"director@edumanager.com","password":"Admin123!"}'
+```
+
+Guarda el `accessToken` para crear programas.
+
+### Listar universidades
+
+```bash
+curl http://localhost:3000/universities
+```
+
+### Crear universidad
+
+```bash
+curl -X POST http://localhost:3000/universities \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Universidad del Valle Digital"}'
+```
+
+### Crear usuario
+
+```bash
+curl -X POST http://localhost:3000/users \
+  -H "Content-Type: application/json" \
+  -d '{
+    "fullName":"Laura Gómez",
+    "email":"laura.gomez@demo.com",
+    "password":"User123!",
+    "role":"ALUMNO",
+    "active":true
+  }'
+```
+
+Roles válidos:
+
+```txt
+DIRECTIVO, PROFESOR, ALUMNO
+```
+
+### Listar programas
+
+```bash
+curl http://localhost:3000/programs
+```
+
+### Crear programa protegido con JWT
+
+```bash
+TOKEN="PEGA_AQUI_EL_ACCESS_TOKEN"
+UNIVERSITY_ID="PEGA_AQUI_UN_ID_DE_UNIVERSIDAD"
+
+curl -X POST http://localhost:3000/programs \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name":"Ingeniería de Software",
+    "universityId":"'"$UNIVERSITY_ID"'",
+    "durationMonths":48,
+    "cost":9200000
+  }'
+```
+
+### Reporte JSON
+
+```bash
+curl http://localhost:3001/reports/summary
+```
+
+### Reporte CSV
+
+```bash
+curl "http://localhost:3001/reports/summary?format=csv"
+```
+
+## Decisiones técnicas
+
+- El backend es la fuente de verdad; el microservicio de reportes no accede directo a la base de datos.
+- El endpoint interno de reportes usa `x-internal-token` para evitar exposición pública accidental.
+- `POST /programs` está protegido con JWT, como pide la prueba.
+- `synchronize=true` se deja solo para la prueba técnica. En producción se cambia por migraciones.
+- El frontend mantiene el token en memoria/localStorage únicamente para simplificar la revisión.
+
+## Apagar servicios
+
+```bash
+docker compose down
+```
+
+Para borrar también la base de datos local:
+
+```bash
+docker compose down -v
+```
+
+## Nota de build Docker
+
+Los `Dockerfile` instalan explícitamente dependencias de desarrollo en la etapa de build (`npm install --include=dev --production=false`) para evitar errores como `tsc: not found` cuando Docker o npm toman `NODE_ENV=production`.
+
